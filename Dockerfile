@@ -54,7 +54,7 @@ COPY LICENSE NOTICE ./
 # LICENSE sits at ee/LICENSE, as it does under server/ in the repository.
 COPY server/ee/LICENSE ./ee/LICENSE
 COPY docker/entrypoint.sh .
-RUN sed -i 's/\r$//' entrypoint.sh && chmod +x entrypoint.sh
+RUN sed -i 's/\r$//' entrypoint.sh && chmod 0755 entrypoint.sh
 
 EXPOSE 8080
 
