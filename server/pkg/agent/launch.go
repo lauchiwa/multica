@@ -571,6 +571,12 @@ func ValidateCustomArgs(agentType string, args []string) error {
 			flag = flag[:idx]
 		}
 		_, isBlocked := blocked[flag]
+		// Antigravity accepts custom --settings only when its installed CLI
+		// advertises the flag; the backend enforces that capability at launch.
+		// Let the save-time validator persist it so supported local CLIs can use it.
+		if protocolFamily == "antigravity" && flag == "--settings" {
+			isBlocked = false
+		}
 		if agentType == "omp" {
 			_, sessionArg := ompSessionArgs[flag]
 			isBlocked = isBlocked || sessionArg
